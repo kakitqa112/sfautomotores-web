@@ -44,7 +44,9 @@
   .wa-ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* navegación de vidrio */
-  nav.barra { position: fixed; inset: 12px 0 auto; z-index: 50; }
+  nav.barra { position: fixed; inset: 12px 0 auto; z-index: 50; pointer-events: none; }
+  /* la barra ocupa también el lugar del menú del celular (aunque esté cerrado): solo la barra y el menú abierto reciben toques */
+  nav.barra .nav-in, nav.barra .menu-movil.abierto { pointer-events: auto; }
   .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 10px 10px 22px; border-radius: 999px;
             background: rgba(14,15,18,.62); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
             border: 1px solid rgba(255,255,255,.08); transition: background .4s var(--suave), box-shadow .4s; }
@@ -664,27 +666,31 @@ const $ = id => document.getElementById(id);
 
 // ---------- catálogo: datos y fotos de sfautomotores.com/compra (fotos optimizadas en autos/, originales en «fotos autos») ----------
 const AUTOS = [
-  {"marca": "Fiat", "n": "Palio Fire 1.4", "modelo": "Palio Fire 1.4 5p", "a": 2016, "color": "Gris plata", "puertas": 5, "t": "hatch", "p": "$12.500.000", "r": "$6.000.000", "extras": [], "foto": "fiat-palio-fire-1-4-2016.jpg", "y": 64, "vendido": false},
-  {"marca": "Chevrolet", "n": "Agile LS", "modelo": "Agile LS 5p 1.4N", "a": 2015, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$13.500.000", "r": "$7.000.000", "extras": [], "foto": "chevrolet-agile-ls-2015.jpg", "y": 52, "vendido": false},
-  {"marca": "Ford", "n": "Focus Exe Style", "modelo": "Focus Exe Style 1.6L nafta", "a": 2010, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$9.000.000", "r": "$4.500.000", "extras": [], "foto": "ford-focus-exe-style-2010.jpg", "y": 23, "vendido": false},
+  {"marca": "Volkswagen", "n": "Gol Trend Trendline", "modelo": "Gol Trend Trendline 1.6 110 CV", "a": 2021, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "", "r": "", "extras": [], "foto": "volkswagen-gol-trend-2021.jpg", "y": 50, "vendido": false},
+  {"marca": "Ford", "n": "Fiesta Kinetic Titanium", "modelo": "Fiesta Kinetic Design Titanium", "a": 2012, "color": "Rojo", "puertas": 5, "t": "hatch", "p": "", "r": "", "extras": [], "foto": "ford-fiesta-kinetic-design-titanium-2012.jpg", "y": 61, "vendido": false},
+  {"marca": "Fiat", "n": "Siena EL 1.4 8V", "modelo": "Siena (F4) EL 1.4 8V", "a": 2015, "color": "Rojo", "puertas": 4, "t": "sedan", "p": "", "r": "", "extras": [], "foto": "fiat-siena-el-1-4-2015.jpg", "y": 73, "vendido": false},
+  {"marca": "Ford", "n": "Ka Fly Viral", "modelo": "Ka Fly Viral 1.0L", "a": 2009, "color": "Negro", "puertas": 3, "t": "hatch", "p": "", "r": "", "extras": [], "foto": "ford-ka-fly-viral-2009.jpg", "y": 61, "vendido": false},
+  {"marca": "Fiat", "n": "Palio Fire 1.4", "modelo": "Palio Fire 1.4 5p", "a": 2016, "color": "Gris plata", "puertas": 5, "t": "hatch", "p": "$12.500.000", "r": "$6.000.000", "extras": [], "foto": "fiat-palio-fire-1-4-2016.jpg", "y": 45, "vendido": false},
+  {"marca": "Chevrolet", "n": "Agile LS", "modelo": "Agile LS 5p 1.4N", "a": 2015, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$13.500.000", "r": "$7.000.000", "extras": [], "foto": "chevrolet-agile-ls-2015.jpg", "y": 66, "vendido": false},
+  {"marca": "Ford", "n": "Focus Exe Style", "modelo": "Focus Exe Style 1.6L nafta", "a": 2010, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$9.000.000", "r": "$4.500.000", "extras": [], "foto": "ford-focus-exe-style-2010.jpg", "y": 55, "vendido": false},
   {"marca": "Fiat", "n": "Mobi", "modelo": "Mobi", "a": 2023, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$18.000.000", "r": "$9.000.000", "extras": ["GNC", "Única mano"], "foto": "fiat-mobi-2023.jpg", "y": 27, "vendido": false},
   {"marca": "Fiat", "n": "Toro", "modelo": "Toro", "a": 2017, "color": "Gris plata", "puertas": 4, "t": "familiar", "p": "$16.500.000", "r": "$10.000.000", "extras": [], "foto": "fiat-toro.jpg", "y": 36, "vendido": false},
   {"marca": "Renault", "n": "Clio Mío", "modelo": "Clio Mío", "a": 2017, "color": "Blanco", "puertas": 3, "t": "hatch", "p": "$12.500.000", "r": "$7.000.000", "extras": [], "foto": "renault-clio-mio-2017.jpg", "y": 48, "vendido": false},
   {"marca": "Volkswagen", "n": "Gol", "modelo": "Gol", "a": 2006, "color": "Negro", "puertas": 3, "t": "hatch", "p": "$6.500.000", "r": "$1.500.000", "extras": [], "foto": "volkswagen-gol-2006.jpg", "y": 43, "vendido": false},
   {"marca": "Honda", "n": "Wave 110", "modelo": "Wave 110", "a": 2026, "color": "Negro", "puertas": 0, "t": "moto", "p": "$3.400.000", "r": "$500.000", "extras": [], "foto": "honda-wave-110-2026.jpg", "y": 59, "vendido": false},
   {"marca": "Kia", "n": "Sport 150", "modelo": "Sport 150", "a": 2026, "color": "Rojo", "puertas": 0, "t": "moto", "p": "$2.400.000", "r": "$200.000", "extras": [], "foto": "kia-sport-150-2026.jpg", "y": 55, "vendido": false},
-  {"marca": "Chevrolet", "n": "Prisma LTZ", "modelo": "LTZ", "a": 2014, "color": "Azul marino", "puertas": 4, "t": "sedan", "p": "$13.500.000", "r": "$8.500.000", "extras": ["Única mano"], "foto": "chevrolet-prisma-ltz-2014.jpg", "y": 48, "vendido": false},
   {"marca": "Chevrolet", "n": "Sonic LTZ", "modelo": "LTZ", "a": 2015, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$14.000.000", "r": "$9.000.000", "extras": ["Única mano"], "foto": "chevrolet-sonic-ltz-2015.jpg", "y": 42, "vendido": false},
-  {"marca": "Peugeot", "n": "208 Active", "modelo": "208 Active", "a": 2016, "color": "Gris", "puertas": 5, "t": "hatch", "p": "$13.500.000", "r": "$8.500.000", "extras": [], "foto": "peugeot-208-active-2016.jpg", "y": 42, "vendido": false},
+  {"marca": "Peugeot", "n": "208 Active 1.5", "modelo": "208 Active 1.5", "a": 2016, "color": "Gris", "puertas": 5, "t": "hatch", "p": "$13.500.000", "r": "$8.500.000", "extras": [], "foto": "peugeot-208-active-2016.jpg", "y": 55, "vendido": false},
   {"marca": "Peugeot", "n": "207 Compact XT", "modelo": "207 Compact XT Nafta", "a": 2009, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$8.800.000", "r": "$3.800.000", "extras": [], "foto": "peugeot-207-compact-xt-2009.jpg", "y": 38, "vendido": false},
   {"marca": "Chevrolet", "n": "Classic LT", "modelo": "Classic LT", "a": 2011, "color": "Champagne", "puertas": 4, "t": "sedan", "p": "$9.800.000", "r": "$4.800.000", "extras": ["GNC"], "foto": "chevrolet-classic-lt-2011.jpg", "y": 42, "vendido": false},
   {"marca": "Ford", "n": "Fiesta SE Plus", "modelo": "Fiesta 1.6 SE Plus", "a": 2014, "color": "Azul", "puertas": 4, "t": "sedan", "p": "$16.000.000", "r": "$10.000.000", "extras": ["GNC", "Única mano"], "foto": "ford-fiesta-se-plus-2014.jpg", "y": 42, "vendido": false},
-  {"marca": "Chevrolet", "n": "Prisma", "modelo": "Prisma", "a": 2018, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$15.500.000", "r": "$10.000.000", "extras": ["Única mano", "80.000 km"], "foto": "chevrolet-prisma-2018.jpg", "y": 60, "vendido": false},
   {"marca": "Ford", "n": "Ka", "modelo": "Ka", "a": 2018, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$16.000.000", "r": "$11.000.000", "extras": ["GNC"], "foto": "ford-ka-2018.jpg", "y": 62, "vendido": false},
   {"marca": "Renault", "n": "Sandero Expression", "modelo": "Nuevo Sandero Expression Pack", "a": 2015, "color": "Negro", "puertas": 5, "t": "hatch", "p": "$14.800.000", "r": "$9.500.000", "extras": ["GNC"], "foto": "renault-sandero-expression-2015.jpg", "y": 55, "vendido": false},
-  {"marca": "Fiat", "n": "Palio ELX 1.4", "modelo": "Palio ELX 1.4", "a": 2008, "color": "Negro", "puertas": 5, "t": "hatch", "p": "$9.000.000", "r": "$4.000.000", "extras": [], "foto": "fiat-palio-elx-1-4-2008.jpg", "y": 58, "vendido": false},
   {"marca": "Peugeot", "n": "207 Compact XR", "modelo": "207 Compact XR 1.4", "a": 2010, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$8.000.000", "r": "$3.500.000", "extras": [], "foto": "peugeot-207-compact-xr-2010.jpg", "y": 62, "vendido": false},
-  {"marca": "Fiat", "n": "Uno 1.4", "modelo": "Uno 1.4", "a": 2010, "color": "Gris", "puertas": 4, "t": "hatch", "p": "$9.000.000", "r": "$4.000.000", "extras": ["GNC"], "foto": "fiat-uno-1-4-2010.jpg", "y": 66, "vendido": false},
+  {"marca": "Fiat", "n": "Uno 1.4 8V", "modelo": "Uno 1.4 8V", "a": 2010, "color": "Gris", "puertas": 4, "t": "hatch", "p": "$9.000.000", "r": "$4.000.000", "extras": ["GNC"], "foto": "fiat-uno-1-4-2010.jpg", "y": 66, "vendido": false},
+  {"marca": "Chevrolet", "n": "Prisma LTZ", "modelo": "LTZ", "a": 2014, "color": "Azul marino", "puertas": 4, "t": "sedan", "p": "$13.500.000", "r": "$8.500.000", "extras": ["Única mano"], "foto": "chevrolet-prisma-ltz-2014.jpg", "y": 48, "vendido": true},
+  {"marca": "Chevrolet", "n": "Prisma", "modelo": "Prisma", "a": 2018, "color": "Negro", "puertas": 4, "t": "sedan", "p": "$15.500.000", "r": "$10.000.000", "extras": ["Única mano", "80.000 km"], "foto": "chevrolet-prisma-2018.jpg", "y": 60, "vendido": true},
+  {"marca": "Fiat", "n": "Palio ELX 1.4", "modelo": "Palio ELX 1.4", "a": 2008, "color": "Negro", "puertas": 5, "t": "hatch", "p": "$9.000.000", "r": "$4.000.000", "extras": [], "foto": "fiat-palio-elx-1-4-2008.jpg", "y": 58, "vendido": true},
   {"marca": "Chevrolet", "n": "Spin", "modelo": "Spin", "a": 2014, "color": "Gris", "puertas": 5, "t": "familiar", "p": "$13.800.000", "r": "$8.500.000", "extras": ["Única mano"], "foto": "chevrolet-spin-2014.jpg", "y": 62, "vendido": true},
   {"marca": "Ford", "n": "Fiesta 1.6 SE", "modelo": "Fiesta 1.6 SE", "a": 2016, "color": "Blanco", "puertas": 5, "t": "hatch", "p": "$14.500.000", "r": "$9.000.000", "extras": [], "foto": "ford-fiesta-1-6-se-2016.jpg", "y": 58, "vendido": true},
   {"marca": "Volkswagen", "n": "Gol Power", "modelo": "Gol Power", "a": 2011, "color": "Negro", "puertas": 4, "t": "hatch", "p": "$7.000.000", "r": "$2.000.000", "extras": [], "foto": "volkswagen-gol-power-2011.jpg", "y": 72, "vendido": true},
